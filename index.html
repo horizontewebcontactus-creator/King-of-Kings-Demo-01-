@@ -1,0 +1,1063 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <!-- SEO Básico -->
+    <title>King of Kings Barber Shop | Barbería Premium en Managua</title>
+    <meta name="description" content="Experimenta el verdadero arte del cuidado masculino. Cortes de alta gama, fade perfectos y rituales de barba en Plaza España, Managua. Reserva tu cita hoy.">
+    <meta name="keywords" content="barberia premium, managua, corte de cabello, fade, barba, plaza españa, barbero, king of kings">
+    <meta name="robots" content="index, follow">
+
+    <!-- Open Graph (Redes Sociales) -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="King of Kings Barber Shop | Barbería Premium">
+    <meta property="og:description" content="Cortes clásicos, modernos y cuidado de barba con un estilo premium en Managua. Reserva tu espacio con los reyes del estilo.">
+    <meta property="og:image" content="https://i.ibb.co/tM2ZVQYq/651799126-122198694338578821-7000127590692265783-n.jpg">
+    <meta property="og:url" content="https://tusitio.com">
+
+    <!-- Fuentes e Iconos -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Montserrat:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* ==========================================================================
+           VARIABLES Y ESTILOS GLOBALES
+           ========================================================================== */
+        :root {
+            --primary: #D4AF37;       /* Dorado Premium */
+            --primary-hover: #AA841A; /* Dorado Oscuro */
+            --bg-dark: #0A0A0A;      /* Fondo Principal Absoluto */
+            --bg-card: #141414;      /* Fondo de Tarjetas y Secciones */
+            --text-main: #FFFFFF;    /* Texto Blanco */
+            --text-muted: #A0A0A0;   /* Texto Gris Secundario */
+            --font-title: 'Cinzel', serif;
+            --font-body: 'Montserrat', sans-serif;
+            --transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            font-family: var(--font-body);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        img {
+            max-width: 100%;
+            display: block;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        /* Componentes Reutilizables */
+        .section {
+            padding: 100px 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            font-family: var(--font-title);
+            text-align: center;
+            font-size: 2.5rem;
+            color: var(--primary);
+            margin-bottom: 50px;
+            letter-spacing: 2px;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 2px;
+            background: var(--primary);
+            margin: 15px auto 0;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            padding: 14px 28px;
+            font-weight: 600;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            font-size: 0.85rem;
+            border-radius: 0;
+            transition: var(--transition);
+            cursor: pointer;
+        }
+
+        .btn-primary {
+            background-color: var(--primary);
+            color: #000;
+            border: 1px solid var(--primary);
+        }
+
+        .btn-primary:hover {
+            background-color: transparent;
+            color: var(--primary);
+            box-shadow: 0 0 15px rgba(212, 175, 55, 0.4);
+        }
+
+        .btn-secondary {
+            background-color: transparent;
+            color: var(--text-main);
+            border: 1px solid var(--text-muted);
+        }
+
+        .btn-secondary:hover {
+            border-color: var(--primary);
+            color: var(--primary);
+        }
+
+        /* Clases para Animación con Scroll */
+        .reveal {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* ==========================================================================
+           HEADER & NAVEGACIÓN
+           ========================================================================== */
+        .header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            transition: var(--transition);
+            padding: 20px 0;
+        }
+
+        .header.scrolled {
+            background-color: rgba(10, 10, 10, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 12px 0;
+            border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 20px;
+        }
+
+        .logo {
+            font-family: var(--font-title);
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary);
+            letter-spacing: 1px;
+        }
+
+        .nav-menu {
+            display: flex;
+            gap: 30px;
+        }
+
+        .nav-link {
+            font-size: 0.9rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: var(--transition);
+            position: relative;
+        }
+
+        .nav-link:hover, .nav-link.active {
+            color: var(--primary);
+        }
+
+        .nav-toggle {
+            display: none;
+            font-size: 1.5rem;
+            color: var(--text-main);
+            cursor: pointer;
+        }
+
+        /* ==========================================================================
+           HERO SECTION (CON PARALLAX AJUSTADO / IMAGEN ALEJADA)
+           ========================================================================== */
+        .hero {
+            position: relative;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            overflow: hidden;
+        }
+
+        .hero-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: linear-gradient(rgba(0,0,0,0.65), rgba(10,10,10,1)), 
+                              url('https://i.ibb.co/tM2ZVQYq/651799126-122198694338578821-7000127590692265783-n.jpg');
+            /* Ajustado de 'cover' a 'contain' o un escalado inicial menor para que la toma se perciba alejada */
+            background-size: cover; 
+            background-position: center 30%;
+            z-index: -1;
+            /* Se redujo el zoom inicial de 1.1 a 1.02 para alejar sustancialmente la visualización de la fotografía */
+            transform: scale(1.02); 
+            will-change: transform;
+        }
+
+        .hero-content {
+            padding: 0 20px;
+            max-width: 850px;
+        }
+
+        .hero-icon {
+            font-size: 3rem;
+            color: var(--primary);
+            margin-bottom: 20px;
+            animation: pulse 3s infinite;
+        }
+
+        .hero-title {
+            font-family: var(--font-title);
+            font-size: 4rem;
+            font-weight: 700;
+            letter-spacing: 3px;
+            margin-bottom: 15px;
+            text-transform: uppercase;
+        }
+
+        .hero-subtitle {
+            font-size: 1.2rem;
+            color: var(--text-muted);
+            margin-bottom: 40px;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+        }
+
+        .hero-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); opacity: 0.8; }
+            50% { transform: scale(1.03); opacity: 1; }
+            100% { transform: scale(1); opacity: 0.8; }
+        }
+
+        /* ==========================================================================
+           SOBRE NOSOTROS
+           ========================================================================== */
+        .about-wrapper {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+        }
+
+        .about-text h3 {
+            font-family: var(--font-title);
+            font-size: 1.8rem;
+            color: var(--primary);
+            margin-bottom: 20px;
+        }
+
+        .about-text p {
+            color: var(--text-muted);
+            margin-bottom: 20px;
+            font-size: 1.05rem;
+        }
+
+        .about-image-container {
+            border: 2px solid var(--primary);
+            padding: 15px;
+            background-color: var(--bg-card);
+        }
+
+        .about-image {
+            width: 100%;
+            height: 400px;
+            object-fit: cover;
+            filter: grayscale(30%);
+            transition: var(--transition);
+        }
+
+        .about-image:hover {
+            filter: grayscale(0%);
+        }
+
+        /* ==========================================================================
+           SERVICIOS
+           ========================================================================== */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 25px;
+        }
+
+        .service-card {
+            background-color: var(--bg-card);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            padding: 40px 25px;
+            text-align: center;
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .service-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background-color: var(--primary);
+            transform: scaleX(0);
+            transition: var(--transition);
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px);
+            border-color: rgba(212, 175, 55, 0.3);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.5);
+        }
+
+        .service-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .service-icon {
+            font-size: 2.5rem;
+            color: var(--primary);
+            margin-bottom: 20px;
+        }
+
+        .service-card h3 {
+            font-size: 1.25rem;
+            margin-bottom: 12px;
+            letter-spacing: 1px;
+        }
+
+        .service-card p {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        /* ==========================================================================
+           GALERÍA DE TRABAJOS
+           ========================================================================== */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 15px;
+        }
+
+        .gallery-item {
+            position: relative;
+            overflow: hidden;
+            aspect-ratio: 1 / 1;
+            background-color: var(--bg-card);
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+
+        .gallery-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(10, 10, 10, 0.85);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: var(--transition);
+            border: 2px solid var(--primary);
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.1);
+        }
+
+        .gallery-item:hover .gallery-overlay {
+            opacity: 1;
+        }
+
+        .gallery-overlay span {
+            font-family: var(--font-title);
+            color: var(--primary);
+            font-size: 1.1rem;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        /* ==========================================================================
+           TESTIMONIOS
+           ========================================================================== */
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .testimonial-card {
+            background-color: var(--bg-card);
+            padding: 35px;
+            border-left: 3px solid var(--primary);
+            position: relative;
+        }
+
+        .testimonial-stars {
+            color: var(--primary);
+            font-size: 0.85rem;
+            margin-bottom: 15px;
+        }
+
+        .testimonial-card p {
+            color: var(--text-muted);
+            font-style: italic;
+            font-size: 0.95rem;
+            margin-bottom: 20px;
+        }
+
+        .testimonial-author {
+            font-weight: 600;
+            font-size: 0.9rem;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+        }
+
+        /* ==========================================================================
+           HORARIOS, UBICACIÓN Y CONTACTO
+           ========================================================================== */
+        .info-wrapper {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+        }
+
+        .info-column {
+            display: flex;
+            flex-direction: column;
+            gap: 40px;
+        }
+
+        /* Tabla de Horarios Elegante */
+        .hours-table {
+            width: 100%;
+            border-collapse: collapse;
+            background-color: var(--bg-card);
+        }
+
+        .hours-table td {
+            padding: 16px 20px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .hours-table tr:last-child td {
+            border-bottom: none;
+        }
+
+        .hours-table td.day {
+            font-weight: 600;
+            text-transform: uppercase;
+            font-size: 0.85rem;
+            letter-spacing: 1px;
+        }
+
+        .hours-table td.time {
+            text-align: right;
+            color: var(--primary);
+            font-weight: 600;
+        }
+
+        .hours-table tr.highlight td {
+            color: var(--primary);
+        }
+
+        /* Contacto Breve */
+        .contact-details {
+            background-color: var(--bg-card);
+            padding: 30px;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 15px;
+        }
+
+        .contact-item i {
+            color: var(--primary);
+            font-size: 1.2rem;
+            margin-top: 4px;
+        }
+
+        .contact-item h4 {
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 2px;
+        }
+
+        .contact-item p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
+        /* Mapa Contenedor */
+        .map-container {
+            width: 100%;
+            height: 100%;
+            min-height: 350px;
+            border: 1px solid rgba(212, 175, 55, 0.2);
+            background-color: var(--bg-card);
+        }
+
+        .map-container iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+            filter: grayscale(100%) invert(90%) contrast(120%);
+        }
+
+        /* ==========================================================================
+           FOOTER
+           ========================================================================= */
+        .footer {
+            background-color: #050505;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            padding: 60px 20px 30px;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr;
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-brand h2 {
+            font-family: var(--font-title);
+            color: var(--primary);
+            margin-bottom: 15px;
+        }
+
+        .footer-brand p {
+            color: var(--text-muted);
+            max-width: 350px;
+            font-size: 0.9rem;
+        }
+
+        .footer-links h3, .footer-social h3 {
+            font-size: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 20px;
+            color: var(--text-main);
+        }
+
+        .footer-links ul {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .footer-links a {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            transition: var(--transition);
+        }
+
+        .footer-links a:hover {
+            color: var(--primary);
+            padding-left: 5px;
+        }
+
+        .social-icons {
+            display: flex;
+            gap: 15px;
+        }
+
+        .social-icon {
+            width: 40px;
+            height: 40px;
+            background-color: var(--bg-card);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition);
+        }
+
+        .social-icon:hover {
+            border-color: var(--primary);
+            color: #000;
+            background-color: var(--primary);
+            transform: translateY(-3px);
+        }
+
+        .footer-bottom {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 0.8rem;
+            letter-spacing: 0.5px;
+        }
+
+        /* ==========================================================================
+           BOTÓN FLOTANTE WHATSAPP Y RESPONSIVE
+           ========================================================================== */
+        .whatsapp-float {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background-color: #25D366;
+            color: white;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 30px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.4);
+            z-index: 999;
+            transition: var(--transition);
+        }
+
+        .whatsapp-float:hover {
+            transform: scale(1.1) rotate(10deg);
+            background-color: #20ba5a;
+        }
+
+        /* Media Queries (Responsive) */
+        @media (max-width: 992px) {
+            .about-wrapper, .info-wrapper {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+            .hero-title { font-size: 3rem; }
+            .footer-content { grid-template-columns: 1fr 1fr; }
+        }
+
+        @media (max-width: 768px) {
+            .nav-toggle { display: block; }
+            .nav-menu {
+                position: fixed;
+                top: 70px;
+                left: -100%;
+                width: 100%;
+                height: calc(100vh - 70px);
+                background-color: var(--bg-dark);
+                flex-direction: column;
+                align-items: center;
+                padding-top: 50px;
+                transition: 0.5s ease;
+                border-top: 1px solid rgba(212, 175, 55, 0.1);
+            }
+            .nav-menu.active { left: 0; }
+            .hero-title { font-size: 2.3rem; }
+            .hero-subtitle { font-size: 0.9rem; letter-spacing: 2px; }
+            .footer-content { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- BOTÓN FLOTANTE WHATSAPP -->
+    <a href="https://wa.me/50588888888?text=Hola,%20me%20gustaría%20reservar%20una%20cita%20en%20King%20of%20Kings." class="whatsapp-float" target="_blank" rel="noopener" aria-label="Contacto por WhatsApp">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <!-- HEADER / NAVEGACIÓN -->
+    <header class="header" id="header">
+        <div class="nav-container">
+            <a href="#inicio" class="logo">KING OF KINGS</a>
+            <nav class="nav-menu" id="nav-menu">
+                <a href="#inicio" class="nav-link active">Inicio</a>
+                <a href="#nosotros" class="nav-link">Nosotros</a>
+                <a href="#servicios" class="nav-link">Servicios</a>
+                <a href="#galeria" class="nav-link">Galería</a>
+                <a href="#testimonios" class="nav-link">Reseñas</a>
+                <a href="#contacto" class="nav-link">Contacto</a>
+            </nav>
+            <div class="nav-toggle" id="nav-toggle">
+                <i class="fas fa-bars"></i>
+            </div>
+        </div>
+    </header>
+
+    <!-- HERO SECTION -->
+    <section class="hero" id="inicio">
+        <div class="hero-bg" id="hero-bg"></div>
+        <div class="hero-content">
+            <i class="fas fa-crown hero-icon"></i>
+            <h1 class="hero-title">King of Kings</h1>
+            <p class="hero-subtitle">Barbería Premium y Cuidado de Autor en Managua</p>
+            <div class="hero-buttons">
+                <a href="https://wa.me/50588888888?text=Hola,%20quiero%20reservar%20una%20cita%20en%20King%20of%20Kings" target="_blank" rel="noopener" class="btn btn-primary">Reservar Cita</a>
+                <a href="https://wa.me/50588888888" target="_blank" rel="noopener" class="btn btn-secondary"><i class="fab fa-whatsapp"></i> WhatsApp</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- SOBRE NOSOTROS -->
+    <section class="section" id="nosotros">
+        <div class="about-wrapper">
+            <div class="about-text reveal">
+                <h2 class="section-title" style="text-align: left; margin-bottom: 30px;">Especialistas en Detalles</h2>
+                <h3>Donde la tradición se encuentra con la excelencia</h3>
+                <p>En King of Kings Barber Shop redefinimos la experiencia tradicional de la barbería. Nos dedicamos a perfeccionar tu imagen personal combinando técnicas clásicas de barbería fina con las últimas tendencias de diseño contemporáneo.</p>
+                <p>Cada corte es un proceso personalizado meticuloso, ejecutado en un entorno exclusivo, sofisticado y diseñado pensando enteramente en el confort del caballero moderno.</p>
+            </div>
+            <div class="about-image-container reveal" style="transition-delay: 0.2s;">
+                <img src="https://i.ibb.co/Gv0kNRSC/kingofkingsinterior.jpg" alt="Interior de King of Kings Barber Shop" class="about-image">
+            </div>
+        </div>
+    </section>
+
+    <!-- SERVICIOS -->
+    <section class="section" id="servicios">
+        <h2 class="section-title reveal">Servicios de Autor</h2>
+        <div class="services-grid">
+            <!-- Servicio 1 -->
+            <div class="service-card reveal">
+                <i class="fas fa-scissors service-icon"></i>
+                <h3>Corte Clásico</h3>
+                <p>Estilo atemporal diseñado con tijera y navaja, adaptado perfectamente a la fisonomía de tu rostro.</p>
+            </div>
+            <!-- Servicio 2 -->
+            <div class="service-card reveal" style="transition-delay: 0.1s;">
+                <i class="fas fa-graduation-cap service-icon"></i>
+                <h3>Fade</h3>
+                <p>Desvanecidos impecables y transiciones perfectas de alta definición realizadas por expertos.</p>
+            </div>
+            <!-- Servicio 3 -->
+            <div class="service-card reveal" style="transition-delay: 0.2s;">
+                <i class="fas fa-mustache service-icon"></i>
+                <h3>Barba</h3>
+                <p>Perfilado preciso, hidratación premium con aceites naturales y ritual artesanal de toalla caliente.</p>
+            </div>
+            <!-- Servicio 4 -->
+            <div class="service-card reveal" style="transition-delay: 0.3s;">
+                <i class="fas fa-child service-icon"></i>
+                <h3>Corte Infantil</h3>
+                <p>Un espacio paciente y amigable enfocado en brindar estilo dinámico a los más jóvenes de la casa.</p>
+            </div>
+            <!-- Servicio 5 -->
+            <div class="service-card reveal" style="transition-delay: 0.4s;">
+                <i class="fas fa-gem service-icon"></i>
+                <h3>Paquetes</h3>
+                <p>Experiencias completas VIP que unifican lavado, corte, barba, exfoliación facial y bebida de cortesía.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- GALERÍA DE TRABAJOS -->
+    <section class="section" id="galeria">
+        <h2 class="section-title reveal">Galería de Estilos</h2>
+        <div class="gallery-grid" id="gallery-container">
+            <!-- Renderizado dinámico vía JavaScript -->
+        </div>
+    </section>
+
+    <!-- TESTIMONIOS -->
+    <section class="section" id="testimonios">
+        <h2 class="section-title reveal">Opiniones de Nuestros Clientes</h2>
+        <div class="testimonials-grid">
+            <!-- Testimonio 1 -->
+            <div class="testimonial-card reveal">
+                <div class="testimonial-stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                <p>"La mejor experiencia de barbería en Managua. El corte fade es impecable y la atención al detalle con la toalla caliente es de otro nivel."</p>
+                <div class="testimonial-author">Carlos Mendoza</div>
+            </div>
+            <!-- Testimonio 2 -->
+            <div class="testimonial-card reveal" style="transition-delay: 0.1s;">
+                <div class="testimonial-stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                <p>"Un ambiente elegante y muy higiénico. Vale cada centavo por el profesionalismo de los barberos. Totalmente recomendados."</p>
+                <div class="testimonial-author">Alejandro Silva</div>
+            </div>
+            <!-- Testimonio 3 -->
+            <div class="testimonial-card reveal" style="transition-delay: 0.2s;">
+                <div class="testimonial-stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                <p>"Excelente ubicación en Plaza España. Es muy sencillo agendar por WhatsApp y la puntualidad con las citas es excelente."</p>
+                <div class="testimonial-author">Roberto Lacayo</div>
+            </div>
+            <!-- Testimonio 4 -->
+            <div class="testimonial-card reveal">
+                <div class="testimonial-stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                <p>"Llevé a mi hijo para un corte moderno y el trato fue magnífico. El barbero entendió exactamente lo que queríamos."</p>
+                <div class="testimonial-author">Gabriel Chamorro</div>
+            </div>
+            <!-- Testimonio 5 -->
+            <div class="testimonial-card reveal" style="transition-delay: 0.1s;">
+                <div class="testimonial-stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                <p>"El paquete premium con cuidado de barba es increíble. Sales completamente renovado. Definitivamente se volvió mi barbería de cabecera."</p>
+                <div class="testimonial-author">Fernando Torres</div>
+            </div>
+            <!-- Testimonio 6 -->
+            <div class="testimonial-card reveal" style="transition-delay: 0.2s;">
+                <div class="testimonial-stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                <p>"Excelente música, café de cortesía premium y un corte de cabello ejecutado a la perfección. Una estética impecable."</p>
+                <div class="testimonial-author">Luis Bolaños</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- HORARIOS, CONTACTO Y UBICACIÓN -->
+    <section class="section" id="contacto">
+        <h2 class="section-title reveal">Ubicación y Horarios</h2>
+        <div class="info-wrapper">
+            
+            <div class="info-column reveal">
+                <!-- Horarios -->
+                <table class="hours-table">
+                    <tbody>
+                        <tr><td class="day">Lunes</td><td class="time">09:00 AM - 08:00 PM</td></tr>
+                        <tr><td class="day">Martes</td><td class="time">09:00 AM - 08:00 PM</td></tr>
+                        <tr><td class="day">Miércoles</td><td class="time">09:00 AM - 08:00 PM</td></tr>
+                        <tr><td class="day">Jueves</td><td class="time">09:00 AM - 08:00 PM</td></tr>
+                        <tr class="highlight"><td class="day">Viernes</td><td class="time">09:00 AM - 09:00 PM</td></tr>
+                        <tr class="highlight"><td class="day">Sábado</td><td class="time">08:00 AM - 08:00 PM</td></tr>
+                        <tr><td class="day">Domingo</td><td class="time">10:00 AM - 04:00 PM</td></tr>
+                    </tbody>
+                </table>
+                <!-- Datos de Contacto Directo -->
+                <div class="contact-details">
+                    <div class="contact-item">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <div>
+                            <h4>Dirección</h4>
+                            <p>Plaza España, Rotonda El Güegüense 350 metros al Sur, Managua</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-phone"></i>
+                        <div>
+                            <h4>Teléfono Directo</h4>
+                            <p>+505 2222-2222</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fab fa-whatsapp"></i>
+                        <div>
+                            <h4>WhatsApp Reservas</h4>
+                            <p>+505 8888-8888</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Mapa -->
+            <div class="info-column reveal" style="transition-delay: 0.2s;">
+                <div class="map-container">
+                    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3900.737152016629!2d-86.2754636!3d12.130283!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMTLCsDA3JzQ5LjAiTiA4NsKwMTYnMzEuNyJX!5e0!3m2!1ses!2sni!4v1625000000000!5m2!1ses!2sni" allowfullscreen="" loading="lazy"></iframe>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-brand">
+                <h2>KING OF KINGS</h2>
+                <p>Elevando los estándares del estilismo y cuidado personal del hombre en Nicaragua desde un enfoque puramente premium.</p>
+            </div>
+            <div class="footer-links">
+                <h3>Enlaces Rápidos</h3>
+                <ul>
+                    <li><a href="#inicio">Inicio</a></li>
+                    <li><a href="#nosotros">Nosotros</a></li>
+                    <li><a href="#servicios">Servicios</a></li>
+                    <li><a href="#galeria">Galería</a></li>
+                    <li><a href="#contacto">Contacto</a></li>
+                </ul>
+            </div>
+            <div class="footer-social">
+                <h3>Síguenos</h3>
+                <div class="social-icons">
+                    <a href="https://instagram.com" class="social-icon" target="_blank" rel="noopener" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                    <a href="https://facebook.com" class="social-icon" target="_blank" rel="noopener" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                    <a href="https://tiktok.com" class="social-icon" target="_blank" rel="noopener" aria-label="TikTok"><i class="fab fa-tiktok"></i></a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 King of Kings Barber Shop. Todos los derechos reservados. Diseñado de forma artesanal con Vanilla Web Stack.</p>
+        </div>
+    </footer>
+
+    <!-- JAVASCRIPT VANILLA -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+
+            // ==========================================
+            // 1. GENERACIÓN AUTOMÁTICA DE GALERÍA
+            // ==========================================
+            const galleryImages = [
+                { url: 'https://images.unsplash.com/photo-1503951914875-452162b0f3f1?auto=format&fit=crop&w=600&q=80', text: 'Low Fade Haircut' },
+                { url: 'https://images.unsplash.com/photo-1621605815971-fbc98d665033?auto=format&fit=crop&w=600&q=80', text: 'Modern Barber' },
+                { url: 'https://images.unsplash.com/photo-1593702295094-aea22597af65?auto=format&fit=crop&w=600&q=80', text: 'Beard Trim' },
+                { url: 'https://images.unsplash.com/photo-1605497746444-12d733b1618c?auto=format&fit=crop&w=600&q=80', text: 'Premium Styling' },
+                { url: 'https://images.unsplash.com/photo-1512864084360-7c0c4d0a0845?auto=format&fit=crop&w=600&q=80', text: 'Classic Line' },
+                { url: 'https://images.unsplash.com/photo-1622286342621-4bd786c2447c?auto=format&fit=crop&w=600&q=80', text: 'Sharp Details' },
+                { url: 'https://images.unsplash.com/photo-1517832606589-7a598b647192?auto=format&fit=crop&w=600&q=80', text: 'Traditional Razor' },
+                { url: 'https://images.unsplash.com/photo-1532710093739-9470acff878f?auto=format&fit=crop&w=600&q=80', text: 'Textured Crop' }
+            ];
+
+            const galleryContainer = document.getElementById('gallery-container');
+            
+            galleryImages.forEach((imgData, index) => {
+                const item = document.createElement('div');
+                item.className = 'gallery-item reveal';
+                item.style.transitionDelay = `${(index % 4) * 0.1}s`;
+                
+                item.innerHTML = `
+                    <img src="${imgData.url}" alt="${imgData.text}" loading="lazy">
+                    <div class="gallery-overlay">
+                        <span>${imgData.text}</span>
+                    </div>
+                `;
+                galleryContainer.appendChild(item);
+            });
+
+            // ==========================================
+            // 2. MENÚ RESPONSIVE (TOGGLE TO OPEN/CLOSE)
+            // ==========================================
+            const navToggle = document.getElementById('nav-toggle');
+            const navMenu = document.getElementById('nav-menu');
+            const navLinks = document.querySelectorAll('.nav-link');
+
+            navToggle.addEventListener('click', () => {
+                navMenu.classList.toggle('active');
+                navToggle.querySelector('i').classList.toggle('fa-bars');
+                navToggle.querySelector('i').classList.toggle('fa-xmark');
+            });
+
+            navLinks.forEach(link => {
+                link.addEventListener('click', () => {
+                    navMenu.classList.remove('active');
+                    navToggle.querySelector('i').classList.add('fa-bars');
+                    navToggle.querySelector('i').classList.remove('fa-xmark');
+                });
+            });
+
+            // ==========================================
+            // 3. CAMBIO DE DISEÑO DE MENÚ AL HACER SCROLL
+            // ==========================================
+            const header = document.getElementById('header');
+            
+            window.addEventListener('scroll', () => {
+                if (window.scrollY > 50) {
+                    header.classList.add('scrolled');
+                } else {
+                    header.classList.remove('scrolled');
+                }
+            });
+
+            // ==========================================
+            // 4. EFECTO PARALLAX SUAVE EN EL HERO (ALEJADO)
+            // ==========================================
+            const heroBg = document.getElementById('hero-bg');
+            window.addEventListener('scroll', () => {
+                let offset = window.pageYOffset;
+                // La escala base de 1.02 mantiene la foto más distante y el multiplicador sutil evita recortes bruscos
+                heroBg.style.transform = `scale(1.02) translateY(${offset * 0.35}px)`;
+            });
+
+            // ==========================================
+            // 5. ANIMACIONES DE APARICIÓN (SCROLL REVEAL)
+            // ==========================================
+            const revealElements = document.querySelectorAll('.reveal');
+            
+            const revealObserver = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('active');
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, {
+                root: null,
+                threshold: 0.15
+            });
+
+            revealElements.forEach(element => {
+                revealObserver.observe(element);
+            });
+
+            // ==========================================
+            // 6. ENLACES NAVEGACIÓN ACTIVA EN SCROLL
+            // ==========================================
+            const sections = document.querySelectorAll('section[id]');
+            
+            window.addEventListener('scroll', () => {
+                const scrollY = window.pageYOffset;
+                
+                sections.forEach(current => {
+                    const sectionHeight = current.offsetHeight;
+                    const sectionTop = current.offsetTop - 100;
+                    const sectionId = current.getAttribute('id');
+                    
+                    if (scrollY > sectionTop && scrollY <= sectionTop + sectionHeight) {
+                        document.querySelector(`.nav-menu a[href*=${sectionId}]`).classList.add('active');
+                    } else {
+                        document.querySelector(`.nav-menu a[href*=${sectionId}]`).classList.remove('active');
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>
